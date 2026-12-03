@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Paleta Smart-Travel Sync -->
+    <color name="azul_oscuro">#0A2E5C</color>      <!-- barra de estado y cabeceras -->
+    <color name="azul_primario">#0B4F9C</color>    <!-- botones e íconos -->
+    <color name="azul_cielo">#4FA3E0</color>       <!-- detalles secundarios -->
+    <color name="azul_claro">#E3F0FC</color>       <!-- fondos de tarjetas resaltadas -->
+    <color name="azul_indicador">#CFE4FA</color>   <!-- indicador del menú inferior -->
+    <color name="fondo">#F4F8FC</color>            <!-- fondo de pantallas -->
+    <color name="dorado">#F5A623</color>           <!-- acento -->
+    <color name="texto_secundario">#5B6B7F</color>
+
+    <!-- Estados de sincronización (Requerimiento Visual) -->
+    <color name="verde_sync">#2E7D32</color>       <!-- estado_sync == 1 (sincronizado) -->
+    <color name="naranja_pendiente">#EF6C00</color><!-- estado_sync == 0 (pendiente) -->
+    <color name="rojo_error">#C62828</color>
+</resources>

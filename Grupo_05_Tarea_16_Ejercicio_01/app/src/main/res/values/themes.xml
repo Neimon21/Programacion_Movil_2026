@@ -1,0 +1,23 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Tema Smart-Travel Sync (coherente en modo claro y oscuro) -->
+    <style name="Theme.SmartTravel" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/azul_primario</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/azul_claro</item>
+        <item name="colorOnPrimaryContainer">@color/azul_oscuro</item>
+        <item name="colorSecondary">@color/azul_cielo</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorSecondaryContainer">@color/azul_indicador</item>
+        <item name="colorOnSecondaryContainer">@color/azul_oscuro</item>
+        <item name="colorTertiary">@color/dorado</item>
+        <item name="android:colorBackground">@color/fondo</item>
+        <item name="colorSurface">@color/white</item>
+        <item name="colorSurfaceContainer">@color/white</item>
+        <item name="android:statusBarColor">@color/azul_oscuro</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <style name="Base.Theme.Grupo_05_Tarea_16_Ejercicio_01" parent="Theme.SmartTravel" />
+
+    <style name="Theme.Grupo_05_Tarea_16_Ejercicio_01" parent="Base.Theme.Grupo_05_Tarea_16_Ejercicio_01" />
+</resources>

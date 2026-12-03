@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <!-- Selección del vuelo -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/seleccionar_vuelo"
+            android:textColor="@color/azul_oscuro"
+            android:textStyle="bold"
+            android:textSize="14sp" />
+
+        <Spinner
+            android:id="@+id/spVuelo"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="4dp"
+            android:spinnerMode="dialog" />
+
+        <!-- Información del vuelo -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardDisponibilidadVuelo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            app:cardBackgroundColor="@color/azul_claro"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="0dp"
+            app:strokeWidth="0dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:id="@+id/tvFechaHoraVuelo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/azul_oscuro"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="12dp"
+                    android:layout_marginBottom="12dp"
+                    android:background="#CFE4FA" />
+
+                <TextView
+                    android:id="@+id/tvPlazasTotales"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/azul_oscuro"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:id="@+id/tvPlazasTurista"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:textColor="@color/azul_oscuro"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:id="@+id/tvPlazasEjecutiva"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:textColor="@color/azul_oscuro"
+                    android:textSize="14sp" />
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Selección de clase -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="@string/clase_vuelo"
+            android:textColor="@color/azul_oscuro"
+            android:textStyle="bold"
+            android:textSize="14sp" />
+
+        <Spinner
+            android:id="@+id/spClaseVuelo"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:entries="@array/clases_vuelo" />
+
+        <!-- Información de disponibilidad local -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/disponibilidad_local"
+            android:textColor="@color/texto_secundario"
+            android:textSize="12sp" />
+
+        <!-- Mensaje de validación -->
+        <TextView
+            android:id="@+id/tvErrorReservaVuelo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:textColor="@color/rojo_error"
+            android:textSize="13sp"
+            android:visibility="gone" />
+
+        <!-- Indicador de carga -->
+        <ProgressBar
+            android:id="@+id/progresoReservaVuelo"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="12dp"
+            android:indeterminateTint="@color/azul_primario" />
+
+    </LinearLayout>
+
+</ScrollView>

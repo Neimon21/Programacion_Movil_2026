@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: smart-travel-api
+
+  datasource:
+    url: jdbc:mysql://localhost:3307/smart_travel_sync?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Lima
+    username: root
+    password: 1234
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+server:
+  port: 8080
+
+jwt:
+  secret: "SwpjqpnvQipUongL7noVkpHh2/XEw0a0VDVbrqXC2Qg="
+  expiration-ms: 86400000

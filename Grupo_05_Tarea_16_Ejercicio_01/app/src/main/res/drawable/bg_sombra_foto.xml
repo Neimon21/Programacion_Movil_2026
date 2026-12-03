@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sombra azul sobre la foto de portada: transparente arriba y oscura abajo para que el texto blanco se lea -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <gradient
+        android:angle="270"
+        android:startColor="#000A2E5C"
+        android:centerColor="#330A2E5C"
+        android:endColor="#E60A2E5C" />
+</shape>

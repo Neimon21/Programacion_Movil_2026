@@ -1,0 +1,4 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- En modo oscuro se mantiene la misma identidad visual de Smart-Travel Sync -->
+    <style name="Base.Theme.Grupo_05_Tarea_16_Ejercicio_01" parent="Theme.SmartTravel" />
+</resources>

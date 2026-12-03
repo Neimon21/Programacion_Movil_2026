@@ -1,0 +1,146 @@
+<resources>
+    <string name="app_name">Grupo_05_Tarea_16_Ejercicio_01</string>
+    <string name="app_titulo">Smart-Travel Sync</string>
+    <string name="app_subtitulo">Gestión Turística y Bitácora de Viajes</string>
+    <string name="nav_viajes">Viajes</string>
+    <string name="nav_mapa">Mapa</string>
+    <string name="nav_multimedia">Bitácora</string>
+    <string name="nav_perfil">Perfil</string>
+    <!-- Gestión de turistas -->
+    <string name="titulo_turistas">Gestión de turistas</string>
+    <string name="buscar_turista">Buscar turista...</string>
+    <string name="registrar_turista">Registrar turista</string>
+    <string name="editar_turista">Editar turista</string>
+    <string name="nombre_turista">Nombre</string>
+    <string name="apellidos_turista">Apellidos</string>
+    <string name="direccion_turista">Dirección</string>
+    <string name="telefono_turista">Teléfono</string>
+    <string name="turistas_registrados">Registrados</string>
+    <string name="turistas_pendientes">Pendientes</string>
+    <string name="sin_turistas">No hay turistas para mostrar</string>
+    <string name="sin_turistas_descripcion">Registra un turista o modifica los términos de búsqueda.</string>
+    <string name="turista_guardado">Turista registrado correctamente</string>
+    <string name="turista_actualizado">Turista actualizado correctamente</string>
+    <string name="turista_info_offline">Los datos se guardarán localmente hasta su sincronización.</string>
+    <string name="turista_sin_telefono">Sin teléfono</string>
+    <string name="turista_sin_direccion">Sin dirección</string>
+    <!-- Gestión de viajes -->
+    <string name="titulo_gestion_viajes">Gestión de viajes</string>
+    <string name="gestion_turistas">Turistas</string>
+    <string name="nuevo_viaje">Nuevo viaje</string>
+    <string name="sincronizar_ahora">Sincronizar ahora</string>
+    <string name="sincronizando_servidor">Sincronizando con el servidor...</string>
+    <string name="sync_titulo_exito">Sincronización completada</string>
+    <string name="sync_titulo_error">Error de sincronización</string>
+    <string name="sync_titulo_sesion">Autenticación requerida</string>
+    <string name="sync_ir_login">Ir al Login</string>
+    <string name="viajes_contratados">Viajes contratados</string>
+    <string name="viajes_registrados">Viajes registrados</string>
+    <string name="modulo_viajes_preparacion">La contratación de viajes estará disponible en la siguiente etapa.</string>
+    <!-- Textos comunes del módulo -->
+    <string name="accion_guardar">Guardar</string>
+    <string name="accion_cancelar">Cancelar</string>
+    <string name="accion_editar">Editar</string>
+    <string name="accion_volver">Volver</string>
+    <string name="estado_sincronizado">Sincronizado</string>
+    <string name="estado_pendiente">Pendiente</string>
+    <string name="guardando_datos">Guardando datos...</string>
+    <string name="error_guardar_datos">No se pudieron guardar los datos.</string>
+    <!-- Gestión de estancias -->
+    <string name="titulo_estancia">Estancia hotelera</string>
+    <string name="seleccionar_hotel">Seleccionar hotel</string>
+    <string name="seleccionar_sucursal">Seleccionar sucursal</string>
+    <string name="tipo_pension">Tipo de pensión</string>
+    <string name="fecha_entrada">Fecha de entrada</string>
+    <string name="fecha_salida">Fecha de salida</string>
+    <!-- Reservas de vuelos -->
+    <string name="titulo_reservas_vuelos">Reserva de vuelos</string>
+    <string name="agregar_vuelo">Agregar vuelo</string>
+    <string name="seleccionar_vuelo">Seleccionar vuelo</string>
+    <string name="clase_vuelo">Clase del vuelo</string>
+    <string name="clase_turista">Turista</string>
+    <string name="clase_ejecutiva">Ejecutiva</string>
+    <string name="quitar_vuelo">Quitar vuelo</string>
+    <string name="sin_vuelos">No hay vuelos disponibles</string>
+    <string name="plazas_totales_disponibles">Plazas libres totales: %1$d</string>
+    <string name="plazas_turista_disponibles">Clase turista: %1$d plazas libres</string>
+    <string name="plazas_ejecutiva_disponibles">Clase ejecutiva: %1$d plazas libres</string>
+    <string name="vuelo_sin_plazas">No hay plazas disponibles en la clase seleccionada.</string>
+    <string name="vuelo_ya_seleccionado">Este vuelo ya está agregado al viaje.</string>
+    <string name="error_cargar_vuelos">No se pudieron consultar los vuelos.</string>
+    <string name="cargando_catalogos">Cargando catálogos locales...</string>
+    <string name="disponibilidad_local">Disponibilidad estimada según los registros locales. Sujeta a confirmación del servidor.</string>
+
+    <string-array name="tipos_pension">
+        <item>Solo alojamiento</item>
+        <item>Desayuno incluido</item>
+        <item>Media</item>
+        <item>Completa</item>
+    </string-array>
+
+    <string-array name="clases_vuelo">
+        <item>Turista</item>
+        <item>Ejecutiva</item>
+    </string-array>
+
+    <!-- Contratación de viajes -->
+    <string name="titulo_registro_viaje">Nuevo viaje</string>
+    <string name="seccion_datos_contratacion">1. Datos de contratación</string>
+    <string name="seccion_estancia">2. Estancia hotelera</string>
+    <string name="seccion_reservas">3. Reserva de vuelos</string>
+    <string name="seleccionar_turista">Seleccionar turista</string>
+    <string name="seleccionar_fecha">Seleccionar fecha</string>
+    <string name="guardar_viaje">Guardar viaje</string>
+    <string name="sin_reservas_vuelo">No se han agregado vuelos.</string>
+    <string name="viaje_info_offline">El viaje se guardará localmente y quedará pendiente de sincronización.</string>
+    <string name="viaje_guardado">Viaje contratado correctamente</string>
+    <string name="error_guardar_viaje">No se pudo registrar el viaje.</string>
+    <string name="error_cargar_catalogos">No se pudieron cargar los catálogos locales.</string>
+    <string name="error_fechas_estancia">La fecha de salida debe ser posterior a la fecha de entrada.</string>
+    <string name="registrar_nuevo_turista">+ Registrar nuevo turista</string>
+    <string name="confirmar_salir_registro">¿Descartar contratación?</string>
+    <string name="mensaje_salir_registro">Los datos ingresados todavía no se han guardado.</string>
+    <string name="accion_descartar">Descartar</string>
+    <plurals name="cantidad_noches">
+        <item quantity="one">%d noche de alojamiento</item>
+        <item quantity="other">%d noches de alojamiento</item>
+    </plurals>
+
+    <!-- Listado de viajes -->
+    <string name="ver_detalle_viaje">Ver detalle</string>
+    <string name="buscar_viaje">Buscar por turista, hotel o ciudad...</string>
+    <string name="sin_viajes">No hay viajes para mostrar</string>
+
+    <string name="sin_viajes_descripcion">
+    Registra un nuevo viaje o modifica los términos de búsqueda.
+</string>
+
+    <string name="codigo_viaje">Viaje #%1$d</string>
+
+    <string name="periodo_estancia">%1$s - %2$s</string>
+
+    <string name="pendiente_sincronizacion">
+    Pendiente de sincronización
+</string>
+
+    <!-- Detalle del viaje -->
+    <string name="titulo_detalle_viaje">Detalle del viaje</string>
+    <string name="detalle_turista">Turista</string>
+    <string name="detalle_sucursal">Sucursal</string>
+    <string name="detalle_hotel">Hotel</string>
+    <string name="detalle_ciudad">Ciudad</string>
+    <string name="detalle_pension">Pensión</string>
+    <string name="detalle_estancia">Periodo de estancia</string>
+    <string name="detalle_vuelos">Vuelos reservados</string>
+
+    <string name="abrir_bitacora_multimedia">Abrir bitácora multimedia</string>
+    <string name="viaje_no_encontrado">No se encontró el viaje solicitado.</string>
+    <string name="viaje_sin_vuelos">Este viaje no tiene vuelos reservados.</string>
+    <string name="ultima_actualizacion_viaje">Última actualización: %1$s </string>
+    <string name="detalle_numero_vuelo">Vuelo #%1$d</string>
+    <string name="detalle_clase_vuelo">Clase: %1$s</string>
+    <string name="detalle_trayecto_vuelo">%1$s → %2$s</string>
+    <string name="cargando_detalle_viaje">Cargando detalle del viaje...</string>
+
+
+</resources>
