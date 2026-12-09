@@ -17,6 +17,11 @@ import com.example.grupo_05_tarea_16_ejercicio_01.activity.LoginActivity;
 import com.example.grupo_05_tarea_16_ejercicio_01.db.AppDataBase;
 import com.example.grupo_05_tarea_16_ejercicio_01.modelo.Sucursal;
 import com.example.grupo_05_tarea_16_ejercicio_01.util.SessionManager;
+import android.content.Context;
+import android.os.Handler;
+import android.os.Looper;
+
+import com.example.grupo_05_tarea_16_ejercicio_01.util.DispositivoUtil;
 
 /**
  * Muestra la información de la sesión actual (SharedPreferences) y permite cerrar sesión.
@@ -50,6 +55,7 @@ public class PerfilFragment extends Fragment {
         view.findViewById(R.id.btn_cerrar_sesion).setOnClickListener(v -> cerrarSesion());
 
         mostrarDatosSesion();
+        mostrarIdentificador(view);
 
         return view;
     }
@@ -75,6 +81,35 @@ public class PerfilFragment extends Fragment {
             });
         }
     }
+
+    private void mostrarIdentificador(View view) {
+
+        Context contexto = requireContext().getApplicationContext();
+        TextView tvDispositivo = view.findViewById(R.id.tv_valor_dispositivo);
+        Handler handler = new Handler(Looper.getMainLooper());
+
+        AppDataBase.dbExecutor.execute(() -> {
+            String resultado;
+
+            try {
+                resultado = DispositivoUtil.obtenerId(contexto);
+
+            } catch (Exception e) {
+
+                resultado = "Error: " + e.getMessage();
+            }
+            final String texto = resultado;
+
+            handler.post(() -> {
+
+                if (isAdded() && getView() == view) {
+
+                    tvDispositivo.setText(texto);
+                }
+            });
+        });
+    }
+
 
     private void cerrarSesion() {
         session.cerrarSesion();

@@ -3,7 +3,7 @@ spring:
     name: smart-travel-api
 
   datasource:
-    url: jdbc:mysql://localhost:3307/smart_travel_sync?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Lima
+    url: jdbc:mysql://localhost:3306/smart_travel_sync?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Lima
     username: root
     password: 1234
     driver-class-name: com.mysql.cj.jdbc.Driver

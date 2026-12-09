@@ -92,6 +92,27 @@
                     android:layout_height="wrap_content"
                     android:textColor="@color/texto_secundario"
                     android:textSize="13sp" />
+
+                <TextView
+                    android:id="@+id/tv_dispositivo_id"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="Identificador de sincronización"
+                    android:textColor="@color/azul_oscuro"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tv_valor_dispositivo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="Generando identificador..."
+                    android:textColor="@color/texto_secundario"
+                    android:textSize="13sp"
+                    android:textIsSelectable="true" />
+
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 

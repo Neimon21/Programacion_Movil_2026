@@ -39,4 +39,5 @@ public class VueloTuristaDTO {
 
     public String getUltimaActualizacion() { return ultimaActualizacion; }
     public void setUltimaActualizacion(String ultimaActualizacion) { this.ultimaActualizacion = ultimaActualizacion; }
+
 }

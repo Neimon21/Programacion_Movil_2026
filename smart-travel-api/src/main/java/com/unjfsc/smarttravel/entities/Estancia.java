@@ -13,6 +13,9 @@ public class Estancia {
     @Column(name = "CodigoEstancia")
     private Integer codigoEstancia;
 
+    @Column(name = "uuid", length = 36, unique = true)
+    private String uuid;
+
     @Column(name = "Pension", length = 45)
     private String pension;
 
@@ -51,4 +54,12 @@ public class Estancia {
 
     public LocalDateTime getUltimaActualizacion() { return ultimaActualizacion; }
     public void setUltimaActualizacion(LocalDateTime ultimaActualizacion) { this.ultimaActualizacion = ultimaActualizacion; }
+
+    public String getUuid() {
+        return uuid;
+    }
+
+    public void setUuid(String uuid) {
+        this.uuid = uuid;
+    }
 }

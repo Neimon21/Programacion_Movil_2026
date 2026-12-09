@@ -31,7 +31,7 @@ public final class RetrofitClient {
             synchronized (RetrofitClient.class) {
                 if (retrofit == null || !baseUrl.equals(currentBaseUrl)) {
                     HttpLoggingInterceptor logging = new HttpLoggingInterceptor();
-                    logging.setLevel(HttpLoggingInterceptor.Level.BODY);
+                    logging.setLevel(HttpLoggingInterceptor.Level.NONE);
 
                     OkHttpClient client = new OkHttpClient.Builder()
                             .connectTimeout(ApiConfig.CONNECT_TIMEOUT_SEC, TimeUnit.SECONDS)
@@ -67,4 +67,24 @@ public final class RetrofitClient {
         retrofit = null;
         currentBaseUrl = null;
     }
+
+    public static ApiService crearApiSincronizacion(String baseUrl, String token) {
+
+        OkHttpClient client = new OkHttpClient.Builder()
+
+                .connectTimeout(ApiConfig.CONNECT_TIMEOUT_SEC, TimeUnit.SECONDS)
+                .readTimeout(ApiConfig.READ_TIMEOUT_SEC, TimeUnit.SECONDS)
+                .writeTimeout(ApiConfig.WRITE_TIMEOUT_SEC, TimeUnit.SECONDS)
+
+                .addInterceptor(chain -> {
+                    Request request = chain.request().newBuilder().header(
+                            "Authorization", "Bearer " + token).build();
+                    return chain.proceed(request);
+                }).build();
+
+        return new Retrofit.Builder().baseUrl(baseUrl).client(client)
+                .addConverterFactory(GsonConverterFactory.create())
+                .build().create(ApiService.class);
+    }
+
 }

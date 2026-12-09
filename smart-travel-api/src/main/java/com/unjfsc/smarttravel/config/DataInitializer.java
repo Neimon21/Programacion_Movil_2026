@@ -5,7 +5,7 @@ import com.unjfsc.smarttravel.repositories.*;
 import com.unjfsc.smarttravel.security.HashUtil;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
-
+import com.unjfsc.smarttravel.util.SyncIdentity;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
@@ -86,6 +86,7 @@ public class DataInitializer implements CommandLineRunner {
 
         if (turistaRepository.count() == 0 && hotelRepository.count() > 0 && sucursalRepository.count() > 0) {
             Turista t1 = new Turista();
+            t1.setUuid(SyncIdentity.TURISTA_INICIAL);
             t1.setNombreTurista("Carlos");
             t1.setApellidosTurista("Mendoza Quispe");
             t1.setDireccionTurista("Jr. Libertad 234, Huacho");
@@ -99,6 +100,7 @@ public class DataInitializer implements CommandLineRunner {
             Sucursal suc1 = sucursalRepository.findAll().get(0);
 
             Estancia e1 = new Estancia();
+            e1.setUuid(SyncIdentity.ESTANCIA_INICIAL);
             e1.setPension("Completa");
             e1.setFechaEntrada(LocalDate.of(2026, 12, 10));
             e1.setFechaSalida(LocalDate.of(2026, 12, 15));
@@ -108,6 +110,7 @@ public class DataInitializer implements CommandLineRunner {
             e1 = estanciaRepository.save(e1);
 
             ViajeContratado vc1 = new ViajeContratado();
+            vc1.setUuid(SyncIdentity.VIAJE_INICIAL);
             vc1.setTuristasCodigoTuristas(t1.getCodigoTuristas());
             vc1.setSucursalesCodigoSucursal(suc1.getCodigoSucursal());
             vc1.setEstanciasCodigoEstancia(e1.getCodigoEstancia());
@@ -116,6 +119,7 @@ public class DataInitializer implements CommandLineRunner {
             vc1 = viajeRepository.save(vc1);
 
             VueloTurista vt1 = new VueloTurista();
+            vt1.setUuid(SyncIdentity.RESERVA_INICIAL);
             vt1.setClase("Turista");
             vt1.setVuelosNumeroVuelo(101);
             vt1.setViajesContratadosCodigoViaje(vc1.getCodigoViaje());

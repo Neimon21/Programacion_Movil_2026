@@ -33,6 +33,7 @@ CREATE TABLE IF NOT EXISTS Hoteles (
 -- 3. Estancias (+ Control de Sincronización)
 CREATE TABLE IF NOT EXISTS Estancias (
     CodigoEstancia INT AUTO_INCREMENT PRIMARY KEY,
+    uuid VARCHAR(36) NULL UNIQUE,
     Pension VARCHAR(45),
     FechaEntrada DATE NOT NULL,
     FechaSalida DATE NOT NULL,
@@ -46,6 +47,7 @@ CREATE TABLE IF NOT EXISTS Estancias (
 -- 4. Turistas (+ Control de Sincronización)
 CREATE TABLE IF NOT EXISTS Turistas (
     CodigoTuristas INT AUTO_INCREMENT PRIMARY KEY,
+    uuid VARCHAR(36) NULL UNIQUE,
     NombreTurista VARCHAR(45) NOT NULL,
     ApellidosTurista VARCHAR(45) NOT NULL,
     DireccionTurista VARCHAR(80),
@@ -57,6 +59,7 @@ CREATE TABLE IF NOT EXISTS Turistas (
 -- 5. ViajesContratados (+ Multimedia + Control de Sincronización)
 CREATE TABLE IF NOT EXISTS ViajesContratados (
     CodigoViaje INT AUTO_INCREMENT PRIMARY KEY,
+    uuid VARCHAR(36) NULL UNIQUE,
     Turistas_CodigoTuristas INT NOT NULL,
     Sucursales_CodigoSucursal INT NOT NULL,
     Estancias_CodigoEstancia INT NOT NULL,
@@ -75,7 +78,7 @@ CREATE TABLE IF NOT EXISTS ViajesContratados (
 
 -- 6. Vuelos
 CREATE TABLE IF NOT EXISTS Vuelos (
-    NumeroVuelo INT AUTO_INCREMENT PRIMARY KEY,
+    NumeroVuelo INT PRIMARY KEY,
     FechaVuelo DATE NOT NULL,
     HoraVuelo TIME NOT NULL,
     OrigenVuelo VARCHAR(45) NOT NULL,
@@ -87,6 +90,7 @@ CREATE TABLE IF NOT EXISTS Vuelos (
 -- 7. VuelosTurista (+ Control de Sincronización)
 CREATE TABLE IF NOT EXISTS VuelosTurista (
     CodigoVuelo INT AUTO_INCREMENT PRIMARY KEY,
+    uuid VARCHAR(36) NULL UNIQUE,
     Clase VARCHAR(20) NOT NULL,
     Vuelos_NumeroVuelo INT NOT NULL,
     ViajesContratados_CodigoViaje INT NOT NULL,
@@ -109,13 +113,19 @@ CREATE TABLE IF NOT EXISTS Usuarios (
         REFERENCES Sucursales(CodigoSucursal) ON DELETE SET NULL
 );
 
--- Datos semilla iniciales (mismas credenciales SHA-256 que Room local)
-INSERT INTO Sucursales (CodigoSucursal, DireccionSucursal, TelefonoSucursal, latitud, longitud) VALUES
-(1, 'Av. 28 de Julio 450, Huacho', '987654321', -11.1067, -77.6050),
-(2, 'Av. Larco 780, Miraflores, Lima', '912345678', -12.1219, -77.0297),
-(3, 'Av. El Sol 320, Cusco', '945678901', -13.5183, -71.9781);
+-- 9. Equivalencias persistentes de sincronización
+CREATE TABLE IF NOT EXISTS SyncRegistro (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    usuario VARCHAR(100) NOT NULL,
+    dispositivo_id VARCHAR(36) NOT NULL,
+    tipo_entidad VARCHAR(30) NOT NULL,
+    id_local INT NOT NULL,
+    id_remoto INT NOT NULL,
+    ultima_sincronizacion DATETIME(6) NOT NULL,
+    CONSTRAINT uk_sync_registro UNIQUE (
+        usuario, dispositivo_id, tipo_entidad, id_local
+    )
+);
 
-INSERT INTO Usuarios (id_usuario, username, password_hash, rol, CodigoSucursal) VALUES
-(1, 'agente1', SHA2('1234', 256), 'AGENTE', 1),
-(2, 'admin', SHA2('admin123', 256), 'ADMIN', 2),
-(3, 'turista1', SHA2('1234', 256), 'TURISTA', NULL);
+-- Para una base nueva, ejecutar Spring Boot: DataInitializer carga las semillas.
+-- Este script no migra tablas existentes. No borrar una base ya sincronizada.
