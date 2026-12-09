@@ -12,6 +12,9 @@ public class ViajeContratado {
     @Column(name = "CodigoViaje")
     private Integer codigoViaje;
 
+    @Column(name = "uuid", length = 36, unique = true)
+    private String uuid;
+
     @Column(name = "Turistas_CodigoTuristas", nullable = false)
     private Integer turistasCodigoTuristas;
 
@@ -62,4 +65,12 @@ public class ViajeContratado {
 
     public LocalDateTime getUltimaActualizacion() { return ultimaActualizacion; }
     public void setUltimaActualizacion(LocalDateTime ultimaActualizacion) { this.ultimaActualizacion = ultimaActualizacion; }
+
+    public String getUuid() {
+        return uuid;
+    }
+
+    public void setUuid(String uuid) {
+        this.uuid = uuid;
+    }
 }

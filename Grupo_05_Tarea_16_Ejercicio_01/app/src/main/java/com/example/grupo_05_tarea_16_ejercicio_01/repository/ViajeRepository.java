@@ -43,14 +43,6 @@ public class ViajeRepository {
         }), callback);
     }
 
-    public void obtenerViajes(ResultadoCallback<List<ViajeDetalle>> callback) {
-        ejecutarAsync(() -> database.viajeContratadoDAO().getAllConDetalle(), callback);
-    }
-
-    public void obtenerCantidadPendientes(ResultadoCallback<Integer> callback) {
-        ejecutarAsync(() -> database.viajeContratadoDAO().contarPendientesSync(), callback);
-    }
-
     private void validarSolicitud(SolicitudViaje s) {
         if (s == null) throw new IllegalArgumentException("La solicitud del viaje no es válida.");
         if (s.codigoTurista <= 0 || database.turistaDAO().getById(s.codigoTurista) == null)

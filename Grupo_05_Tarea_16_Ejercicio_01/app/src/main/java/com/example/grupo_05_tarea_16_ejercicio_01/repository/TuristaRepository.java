@@ -34,39 +34,6 @@ public class TuristaRepository {
         return turistaDAO.observarCantidadPendientes();
     }
 
-    // Obtener todos los turistas de forma asíncrona
-    public void obtenerTodos(ResultadoCallback<List<Turista>> callback) {
-
-        AppDataBase.dbExecutor.execute(() -> {
-
-            try {
-                List<Turista> turistas = turistaDAO.getAll();
-                notificarExito(callback, turistas);
-
-            } catch (Exception e) {
-                notificarError(callback, e);
-            }
-        });
-    }
-
-    public void obtenerPorId(int codigo, ResultadoCallback<Turista> callback) {
-
-        AppDataBase.dbExecutor.execute(() -> {
-
-            try {
-                Turista turista = turistaDAO.getById(codigo);
-
-                if (turista == null) {
-                    throw new IllegalStateException("No se encontró el turista.");
-                }
-                notificarExito(callback, turista);
-
-            } catch (Exception e) {
-                notificarError(callback, e);
-            }
-        });
-    }
-
     public void registrar(String nombre, String apellidos, String direccion, String telefono, ResultadoCallback<Long> callback) {
 
         AppDataBase.dbExecutor.execute(() -> {

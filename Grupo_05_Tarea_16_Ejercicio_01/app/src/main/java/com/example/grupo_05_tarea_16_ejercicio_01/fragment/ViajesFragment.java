@@ -110,23 +110,32 @@ public class ViajesFragment extends Fragment {
 
     private void ejecutarSincronizacion() {
         if (sincronizando) return;
+        if (SyncRepository.estaSincronizando()) {
+            Toast.makeText(requireContext(), "Ya existe una sincronización en curso.", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        // Conservar la referencia a esta versión de la vista.
+        final View vistaActual = getView();
+        if (vistaActual == null) return;
+
         sincronizando = true;
         actualizarEstadoBotonSync(true);
 
         syncRepository.sincronizarTodo(new SyncRepository.SyncCallback() {
             @Override
             public void onSuccess(SyncRepository.SyncResultado resultado) {
+                if (!vistaVigente(vistaActual)) return;
                 sincronizando = false;
-                if (!isAdded()) return;
                 actualizarEstadoBotonSync(false);
 
-                String resumen = "Subidos al servidor: " + resultado.registrosSubidos + " registro(s)\n"
-                        + "Catálogos actualizados: "
-                        + resultado.hotelesActualizados + " hoteles, "
-                        + resultado.sucursalesActualizadas + " sucursales, "
-                        + resultado.vuelosActualizados + " vuelos.";
+                String resumen = "Registros confirmados localmente: " + resultado.registrosSubidos
+                        + "\n\nCatálogos recibidos:"
+                        + "\nHoteles: " + resultado.hotelesActualizados
+                        + "\nSucursales: " + resultado.sucursalesActualizadas
+                        + "\nVuelos: " + resultado.vuelosActualizados
+                        + "\n\nLos registros modificados durante el envío permanecerán pendientes.";
 
-                Toast.makeText(requireContext(), R.string.sync_titulo_exito, Toast.LENGTH_SHORT).show();
                 new MaterialAlertDialogBuilder(requireContext())
                         .setTitle(R.string.sync_titulo_exito)
                         .setMessage(resumen)
@@ -136,18 +145,18 @@ public class ViajesFragment extends Fragment {
 
             @Override
             public void onAuthRequired(String mensaje) {
+                if (!vistaVigente(vistaActual)) return;
                 sincronizando = false;
-                if (!isAdded()) return;
                 actualizarEstadoBotonSync(false);
 
                 new MaterialAlertDialogBuilder(requireContext())
                         .setTitle(R.string.sync_titulo_sesion)
                         .setMessage(mensaje)
                         .setNegativeButton(R.string.accion_cancelar, null)
-                        .setPositiveButton(R.string.sync_ir_login, (d, w) -> {
+                        .setPositiveButton(R.string.sync_ir_login, (dialog, which) -> {
                             new SessionManager(requireContext()).cerrarSesion();
-                            Intent intent = new Intent(requireActivity(), LoginActivity.class);
-                            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                            Intent intent = new Intent(requireActivity(), LoginActivity.class)
+                                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                             startActivity(intent);
                         })
                         .show();
@@ -155,8 +164,8 @@ public class ViajesFragment extends Fragment {
 
             @Override
             public void onError(String mensaje) {
+                if (!vistaVigente(vistaActual)) return;
                 sincronizando = false;
-                if (!isAdded()) return;
                 actualizarEstadoBotonSync(false);
 
                 new MaterialAlertDialogBuilder(requireContext())
@@ -166,6 +175,10 @@ public class ViajesFragment extends Fragment {
                         .show();
             }
         });
+    }
+
+    private boolean vistaVigente(View vista) {
+        return isAdded() && getView() == vista && btnSincronizar != null;
     }
 
     private void actualizarEstadoBotonSync(boolean enProceso) {

@@ -1,0 +1,48 @@
+
+# ==========================================
+# ANDROID STUDIO / GRADLE
+# ==========================================
+
+**/.gradle/
+**/build/
+**/local.properties
+**/.cxx/
+**/.externalNativeBuild/
+**/captures/
+*.apk
+*.aab
+
+# ==========================================
+# INTELLIJ IDEA / ANDROID STUDIO
+# ==========================================
+
+**/.idea/
+*.iml
+*.ipr
+*.iws
+
+# ==========================================
+# SPRING BOOT / MAVEN
+# ==========================================
+
+**/target/
+*.class
+*.log
+
+# ==========================================
+# CONFIGURACIONES LOCALES
+# ==========================================
+
+.env
+.env.*
+!.env.example
+**/application-local.yaml
+**/application-local.properties
+
+# ==========================================
+# SISTEMA OPERATIVO
+# ==========================================
+
+.DS_Store
+Thumbs.db
+desktop.ini

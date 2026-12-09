@@ -12,6 +12,9 @@ public class VueloTurista {
     @Column(name = "CodigoVuelo")
     private Integer codigoVuelo;
 
+    @Column(name = "uuid", length = 36, unique = true)
+    private String uuid;
+
     @Column(name = "Clase", nullable = false, length = 20)
     private String clase;
 
@@ -44,4 +47,12 @@ public class VueloTurista {
 
     public LocalDateTime getUltimaActualizacion() { return ultimaActualizacion; }
     public void setUltimaActualizacion(LocalDateTime ultimaActualizacion) { this.ultimaActualizacion = ultimaActualizacion; }
+
+    public String getUuid() {
+        return uuid;
+    }
+
+    public void setUuid(String uuid) {
+        this.uuid = uuid;
+    }
 }

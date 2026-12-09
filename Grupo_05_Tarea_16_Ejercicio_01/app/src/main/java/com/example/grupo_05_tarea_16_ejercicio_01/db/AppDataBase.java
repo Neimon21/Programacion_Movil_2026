@@ -81,7 +81,7 @@ public abstract class AppDataBase extends RoomDatabase {
         return INSTANCE;
     }
 
-    private static final RoomDatabase.Callback callback = new RoomDatabase.Callback() {
+    private static final Callback callback = new Callback() {
         @Override
         public void onCreate(@NonNull SupportSQLiteDatabase db) {
             super.onCreate(db);
